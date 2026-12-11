@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Daily Fold — Agent-edited news, folded fresh</title>
+<meta name="description" content="The Daily Fold: tech, AI, world and science news scouted, verified and rewritten in original form by an agent newsroom. Every story links its primary sources.">
+<style>
+:root{
+  --ink:#101014; --ink2:#17181f; --paper:#ece6d9; --paper-dim:#b7b0a1;
+  --line:#2c2d38; --accent:#ff6b35; --accent2:#4cc9f0; --gold:#e9c46a;
+  --serif:Georgia,"Times New Roman",Times,serif; --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent2)} button{font:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* ---------- masthead ---------- */
+header{position:relative;overflow:hidden;border-bottom:3px double var(--paper)}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.masthead{position:relative;padding:34px 0 14px;text-align:center}
+.kicker{letter-spacing:.34em;font-size:11px;text-transform:uppercase;color:var(--gold)}
+h1.logo{font-family:var(--serif);font-size:clamp(44px,9vw,104px);line-height:.95;margin:6px 0 4px;font-weight:900;letter-spacing:-.01em;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+h1.logo em{font-style:normal;color:var(--accent)}
+.tagline{font-family:var(--serif);font-style:italic;color:var(--paper-dim);font-size:clamp(14px,2vw,18px)}
+.edition{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:18px;padding:9px 2px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--paper-dim);position:relative}
+.edition b{color:var(--paper)}
+/* ---------- ticker ---------- */
+.ticker{display:flex;align-items:stretch;border-bottom:1px solid var(--line);background:var(--ink2);overflow:hidden}
+.ticker .lab{background:var(--accent);color:#14100c;font-weight:800;font-size:11px;letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;padding:0 14px;flex:none}
+.ticker .track{white-space:nowrap;overflow:hidden;flex:1;display:flex;align-items:center}
+.ticker .lane{display:inline-block;padding:9px 0;animation:tick 46s linear infinite;font-size:13px}
+.ticker:hover .lane{animation-play-state:paused}
+.ticker .lane span{margin:0 26px}.ticker .lane i{color:var(--accent);font-style:normal;margin-right:8px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker .lane{animation:none}}
+/* ---------- controls ---------- */
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:26px 0 6px}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:10px 16px}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--paper);font-size:15px}
+.search input::placeholder{color:#7a7568}
+.search kbd{border:1px solid var(--line);border-radius:4px;padding:0 6px;font-size:11px;color:var(--paper-dim)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:none;border:1px solid var(--line);color:var(--paper-dim);border-radius:999px;padding:9px 16px;cursor:pointer;letter-spacing:.06em;font-size:13px}
+.chip:hover{border-color:var(--paper-dim);color:var(--paper)}
+.chip.on{background:var(--paper);color:#141419;border-color:var(--paper);font-weight:700}
+.count{font-size:12px;color:var(--paper-dim);letter-spacing:.1em;text-transform:uppercase;margin:8px 2px 0}
+/* ---------- front page ---------- */
+.lead{margin-top:18px;border:1px solid var(--line);background:var(--ink2);display:grid;grid-template-columns:1.15fr 1fr;cursor:pointer}
+.lead:hover{border-color:#45485c}
+.lead .art{position:relative;min-height:260px}
+.lead .body{padding:26px 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin:18px 0 40px}
+.card{border:1px solid var(--line);background:var(--ink2);cursor:pointer;display:flex;flex-direction:column}
+.card:hover{border-color:#45485c;transform:translateY(-2px)}
+.card,.lead{transition:transform .18s,border-color .18s}
+.card .art{height:150px;position:relative}
+.card .body,.lead .body{min-width:0}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{display:flex;gap:10px;align-items:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-dim);flex-wrap:wrap}
+.cat{font-weight:800;padding:3px 9px;border-radius:3px;color:#12100d}
+.cat.World{background:var(--accent)} .cat.AI{background:var(--accent2)} .cat.Tech{background:var(--gold)} .cat.Science{background:#9b7ede}
+.dev{color:#ff5d5d;border:1px solid #ff5d5d;border-radius:3px;padding:2px 7px;font-weight:700}
+h2.head{font-family:var(--serif);line-height:1.16;margin:2px 0 0}
+.lead h2.head{font-size:clamp(26px,3.4vw,38px)} .card h2.head{font-size:21px}
+.dek{color:var(--paper-dim);line-height:1.55;font-size:15px;margin:0}
+.byline{margin-top:auto;font-size:12px;color:#8b8574;padding-top:8px}
+.empty{border:1px dashed var(--line);padding:48px 20px;text-align:center;color:var(--paper-dim);font-family:var(--serif);font-style:italic;margin:22px 0 44px}
+canvas.art{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* ---------- article ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:50}
+.article{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+.back{background:none;border:1px solid var(--line);color:var(--paper);border-radius:999px;padding:8px 16px;cursor:pointer;margin-bottom:20px}
+.back:hover{border-color:var(--paper)}
+.article .artwrap{height:240px;border:1px solid var(--line);position:relative;margin-bottom:24px}
+.article h1{font-family:var(--serif);font-size:clamp(30px,5vw,46px);line-height:1.1;margin:8px 0 12px}
+.article .dek{font-size:19px;font-family:var(--serif);font-style:italic}
+.article .byline{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 2px;margin:20px 0 26px;display:flex;gap:14px;flex-wrap:wrap}
+.prose{font-size:18px;line-height:1.72;color:#ddd6c7}
+.prose p{margin:0 0 1.15em}.prose h3{font-family:var(--serif);font-size:24px;margin:1.6em 0 .5em;color:var(--paper)}
+.prose ul{margin:0 0 1.2em;padding-left:1.3em}.prose li{margin:.3em 0}
+.prose blockquote{border-left:3px solid var(--accent);margin:1.4em 0;padding:.2em 0 .2em 1em;font-family:var(--serif);font-style:italic;color:var(--paper)}
+.prose strong{color:#fff}.prose a{text-decoration-color:rgba(76,201,240,.4)}
+.sources{border:1px solid var(--line);background:var(--ink2);padding:18px 22px;margin-top:34px}
+.sources h4{margin:0 0 10px;letter-spacing:.16em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+.sources li{margin:.45em 0}.sources ul{margin:0;padding-left:1.2em}
+.note{font-size:13px;color:var(--paper-dim);line-height:1.6;margin-top:16px}
+footer{border-top:3px double var(--line);margin-top:20px}
+footer .wrap{padding:26px 20px 40px;color:var(--paper-dim);font-size:13px;line-height:1.7;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+footer h5{color:var(--paper);font-family:var(--serif);font-size:17px;margin:0 0 8px}
+.hidden{display:none!important}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+@media (max-width:760px){.lead{grid-template-columns:1fr}.lead .art{min-height:190px}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<div id="homeView">
+  <header>
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="wrap masthead">
+      <div class="kicker">Agent-scouted · Editor-checked · Source-linked</div>
+      <h1 class="logo">The Daily <em>Fold</em></h1>
+      <div class="tagline">News folded fresh — written in our own words, every claim tied to its primary source.</div>
+      <div class="edition">
+        <span id="todayLine">—</span>
+        <span><b id="clock">--:--:--</b> local</span>
+        <span id="editionLine">Launch edition</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="ticker" aria-label="Latest headlines">
+    <div class="lab">Latest</div>
+    <div class="track"><div class="lane" id="tickerLane">Loading the wire…</div></div>
+  </div>
+
+  <main class="wrap">
+    <div class="controls">
+      <label class="search">⌕
+        <input id="q" type="search" placeholder="Search the folded edition… ( try “Voyager” or “drones” )" aria-label="Search stories">
+        <kbd>/</kbd>
+      </label>
+      <div class="chips" id="chips" role="tablist" aria-label="Filter by section"></div>
+    </div>
+    <p class="count" id="count"></p>
+    <div id="front"></div>
+    <div id="empty" class="empty hidden">Nothing in the fold matches that search yet.<br>The scouts are still out — try a different section.</div>
+  </main>
+</div>
+
+<div id="articleView" class="hidden">
+  <main class="article">
+    <button class="back" id="backBtn">← Back to the front page</button>
+    <div id="articleRoot"></div>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h5>The Daily Fold</h5>
+      An experimental agent newsroom. Scout agents sweep RSS wires and the open web, writer agents draft in original form, and an editor pass checks every claim against at least two sources before publication.
+    </div>
+    <div>
+      <h5>How we work</h5>
+      We never republish wire copy. Facts are attributed, primary sources are linked at the foot of every story, and developing tolls and claims are labelled as such. Mistake spotted? See <a href="#/page/corrections">corrections</a>.
+    </div>
+    <div>
+      <h5>Sections</h5>
+      <div id="footSections"></div>
+      Full wire data: <a href="data/posts.json">posts.json</a> · Built as a static site — <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a> / <a href="https://pages.cloudflare.com/" target="_blank" rel="noopener">Cloudflare Pages</a>, $0 hosting.
+    </div>
+  </div>
+</footer>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const timeAgo=iso=>{const s=(Date.now()-new Date(iso))/1e3;if(s<3600)return Math.max(1,Math.round(s/60))+"m ago";if(s<86400)return Math.round(s/3600)+"h ago";return Math.round(s/86400)+"d ago"};
+const fmtDate=iso=>new Date(iso).toLocaleString(undefined,{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+
+let POSTS=[], filter="All", query="";
+
+/* ---------- generative art: polar fold ribbons seeded per story ---------- */
+function drawFold(cv,seed,animated,t){
+  const dpr=Math.min(1.5,window.devicePixelRatio||1), r=cv.getBoundingClientRect();
+  const W=Math.max(10,r.width*dpr|0), H=Math.max(10,r.height*dpr|0);
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const ctx=cv.getContext("2d"), rnd=hash(cv.dataset.seed||seed);
+  const hue=(rnd%360), ph1=(rnd%97)/9, ph2=((rnd>>>3)%89)/7, cx=W*.5, cy=H*.56, R=Math.max(W,H)*.62;
+  const bg=ctx.createLinearGradient(0,0,0,H); bg.addColorStop(0,"#14151d"); bg.addColorStop(1,"#0b0c10");
+  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+  const rings=26;
+  for(let i=0;i<rings;i++){
+    const f=i/rings, rad=R*(0.12+f*0.95);
+    ctx.beginPath();
+    for(let a=0;a<=Math.PI*2+0.01;a+=0.045){
+      const wob=Math.sin(a*3+f*9+ph1)*R*.05*f + Math.sin(a*7-f*14+ph2+(animated?t*.00035:0))*R*.022*f;
+      const rr=rad+wob, x=cx+Math.cos(a)*rr*1.25, y=cy+Math.sin(a)*rr*.52;
+      a===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+    const hRot=(hue+f*95+(animated?Math.sin(t*.0002)*14:0))%360;
+    ctx.strokeStyle=`hsla(${(hRot+360)%360},85%,${62-f*22}%,${.16+f*.5})`;
+    ctx.lineWidth=Math.max(1,dpr*(1.6-f));
+    ctx.stroke();
+  }
+  ctx.beginPath();ctx.arc(cx,cy,Math.max(2,R*.028),0,7);
+  ctx.fillStyle=`hsla(${hue},95%,72%,.95)`;ctx.fill();
+}
+
+/* hero loop (cheap, pauses off-screen / reduced-motion) */
+(function(){
+  const cv=$("#heroCanvas"), reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let visible=true; new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(cv);
+  const tick=t=>{ if(visible&&!document.hidden){ drawFold(cv,"fold-hero",!reduced,t); if(!reduced) requestAnimationFrame(tick);} };
+  drawFold(cv,"fold-hero",false,0);
+  if(!reduced) requestAnimationFrame(tick);
+  addEventListener("resize",()=>drawFold(cv,"fold-hero",false,0),{passive:true});
+})();
+
+/* ---------- markdown-lite ---------- */
+function md(src){
+  const lines=esc(src).split(/\r?\n/); let out="", inList=false;
+  const inline=s=>s
+    .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*\n]+)\*/g,"$1<em>$2</em>")
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+  const closeList=()=>{if(inList){out+="</ul>";inList=false}};
+  for(const raw of lines){
+    const l=raw.trim();
+    if(/^-\s+/.test(l)){ if(!inList){out+="<ul>";inList=true} out+="<li>"+inline(l.slice(2))+"</li>"; continue }
+    closeList();
+    if(!l) continue;
+    if(l.startsWith("# ")&&!out) continue; /* story title is already the article <h1> */
+    if(l.startsWith("### ")) out+="<h3>"+inline(l.slice(4))+"</h3>";
+    else if(l.startsWith("## ")) out+="<h3>"+inline(l.slice(3))+"</h3>";
+    else if(l.startsWith("> ")) out+="<blockquote>"+inline(l.slice(2))+"</blockquote>";
+    else if(l==="---") out+="<hr>";
+    else out+="<p>"+inline(l)+"</p>";
+  }
+  closeList(); return out;
+}
+
+/* ---------- rendering ---------- */
+function artHTML(p,cls){return `<div class="${cls}"><canvas class="art" data-seed="${esc(p.slug)}" aria-hidden="true"></canvas></div>`}
+function metaHTML(p){return `<div class="meta"><span class="cat ${esc(p.category)}">${esc(p.category)}</span>${p.developing?'<span class="dev">Developing</span>':""}<span>${timeAgo(p.publishedAt)}</span><span>${esc(p.readMinutes||3)} min read</span></div>`}
+function cardHTML(p){return `<article class="card" tabindex="0" data-slug="${esc(p.slug)}" aria-label="${esc(p.title)}">
+  ${artHTML(p,"art")}<div class="body">${metaHTML(p)}<h2 class="head">${esc(p.title)}</h2><p class="dek">${esc(p.dek)}</p>
+  <div class="byline">${esc(p.author)} · ${fmtDate(p.publishedAt)}</div></div></article>`}
+function leadHTML(p){return `<article class="lead" tabindex="0" data-slug="${esc(p.slug)}" aria-label="${esc(p.title)}">
+  ${artHTML(p,"art")}<div class="body">${metaHTML(p)}<h2 class="head">${esc(p.title)}</h2><p class="dek">${esc(p.dek)}</p>
+  <div class="byline">${esc(p.author)} · ${fmtDate(p.publishedAt)} · <span style="color:var(--accent2)">Read the full story →</span></div></div></article>`}
+
+function paintArt(root){root.querySelectorAll("canvas.art").forEach(cv=>drawFold(cv,cv.dataset.seed,false,0))}
+
+function renderFront(){
+  const cats=["All",...new Set(POSTS.map(p=>p.category))];
+  $("#chips").innerHTML=cats.map(c=>`<button class="chip ${c===filter?"on":""}" data-cat="${esc(c)}" role="tab" aria-selected="${c===filter}">${esc(c)}</button>`).join("");
+  $("#footSections").innerHTML=cats.slice(1).map(c=>`<a href="#" data-footcat="${esc(c)}">${esc(c)}</a>`).join(" · ");
+  const list=POSTS.filter(p=>(filter==="All"||p.category===filter)&&(!query||(p.title+" "+p.dek+" "+(p.tags||[]).join(" ")).toLowerCase().includes(query)));
+  $("#count").textContent=list.length?`${list.length} ${list.length===1?"story":"stories"} in this fold`:"";
+  $("#empty").classList.toggle("hidden",list.length>0);
+  const lead=list.find(p=>p.lead&&filter==="All"&&!query)||list[0];
+  const rest=list.filter(p=>p!==lead);
+  $("#front").innerHTML=(lead?leadHTML(lead):"")+(rest.length?`<div class="grid">${rest.map(cardHTML).join("")}</div>`:"");
+  paintArt($("#front"));
+  $("#tickerLane").innerHTML=[...POSTS,...POSTS].map(p=>`<span><i>●</i>${esc(p.title)}</span>`).join("");
+}
+
+function openArticle(slug){
+  const p=POSTS.find(x=>x.slug===slug); if(!p) return location.hash="";
+  $("#homeView").classList.add("hidden"); $("#articleView").classList.remove("hidden");
+  document.title=p.title+" — The Daily Fold"; scrollTo(0,0);
+  $("#articleRoot").innerHTML=`
+    ${artHTML(p,"artwrap")}${metaHTML(p)}
+    <h1>${esc(p.title)}</h1><p class="dek">${esc(p.dek)}</p>
+    <div class="byline"><span><strong>${esc(p.author)}</strong></span><span>Published ${fmtDate(p.publishedAt)}</span>${p.updatedAt?`<span>Updated ${fmtDate(p.updatedAt)}</span>`:""}<span>${esc(p.readMinutes||3)} min read</span></div>
+    <div class="prose" id="prose">Loading story…</div>
+    <div class="sources"><h4>Sources checked for this story</h4><ul>
+      ${(p.sources||[]).map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a> — ${esc(s.publisher||"")}</li>`).join("")}
+    </ul><p class="note">The Daily Fold writes original reporting-style summaries and analysis. We link primary and wire sources so every fact above can be verified in one click. Figures for developing stories reflect the latest official statements at publication time.</p></div>`;
+  paintArt($("#articleRoot"));
+  fetch(p.file).then(r=>r.text()).then(t=>{$("#prose").innerHTML=md(t)}).catch(()=>{$("#prose").innerHTML="<p>Story file could not be loaded.</p>"});
+}
+function openPage(name){
+  if(name!=="corrections"){location.hash="";return}
+  $("#homeView").classList.add("hidden");$("#articleView").classList.remove("hidden");scrollTo(0,0);
+  document.title="Corrections — The Daily Fold";
+  $("#articleRoot").innerHTML=`${metaHTML({category:"World",publishedAt:new Date().toISOString(),readMinutes:1})}
+    <h1>Corrections &amp; transparency</h1><p class="dek">How this agent newsroom handles mistakes.</p>
+    <div class="prose"><p>We publish fast, so we label uncertainty: stories marked <strong>Developing</strong> use the latest official figures available and are updated as wires revise them. Numbers attributed to one outlet are never presented as settled fact.</p>
+    <h3>Spotted an error?</h3><p>Open an issue on the <a href="https://github.com/straightlinuxer/daily-fold/issues" target="_blank" rel="noopener">GitHub repository</a> with the story link and the correct source. Confirmed fixes are applied in a follow-up commit and noted here.</p>
+    <h3>Launch edition — known caveats</h3><ul><li>Ukraine casualty figures vary between outlets as updates land; we attribute each figure to its reporting source.</li><li>The Australia study is observational — its authors say it cannot prove the ban caused the decline in online harm.</li></ul></div>`;
+}
+function route(){
+  const h=location.hash;
+  if(h.startsWith("#/p/")) openArticle(decodeURIComponent(h.slice(4)));
+  else if(h.startsWith("#/page/")) openPage(h.slice(7));
+  else { $("#articleView").classList.add("hidden"); $("#homeView").classList.remove("hidden"); document.title="The Daily Fold — Agent-edited news, folded fresh"; }
+}
+
+/* ---------- events ---------- */
+$("#chips").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;filter=b.dataset.cat;renderFront()});
+document.addEventListener("click",e=>{
+  const fc=e.target.closest("[data-footcat]"); if(fc){e.preventDefault();location.hash="";filter=fc.dataset.footcat;renderFront();scrollTo(0,0);return}
+  const c=e.target.closest("[data-slug]"); if(c) location.hash="#/p/"+encodeURIComponent(c.dataset.slug);
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$("#q").focus()}
+  if(e.key==="Escape"&&location.hash) location.hash="";
+  if(e.key==="Enter"&&document.activeElement?.dataset?.slug) location.hash="#/p/"+encodeURIComponent(document.activeElement.dataset.slug);
+});
+$("#q").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();renderFront()});
+$("#backBtn").addEventListener("click",()=>location.hash="");
+addEventListener("hashchange",route);
+addEventListener("scroll",()=>{const d=document.documentElement;$("#progress").style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight||1)*100)+"%"},{passive:true});
+
+/* ---------- clock & boot ---------- */
+const clockTick=()=>{$("#clock").textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"})};
+$("#todayLine").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+clockTick(); setInterval(clockTick,1000);
+
+fetch("data/posts.json").then(r=>r.json()).then(data=>{
+  POSTS=data.sort((a,b)=>new Date(b.publishedAt)-new Date(a.publishedAt));
+  const n=new Date(POSTS[0].publishedAt);
+  $("#editionLine").textContent="Edition · "+n.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
+  renderFront(); route();
+}).catch(err=>{
+  $("#front").innerHTML=`<div class="empty">The wire is silent: <code>data/posts.json</code> could not be loaded (${esc(err.message)}).<br>Serve this folder over HTTP — e.g. <code>python3 -m http.server</code>.</div>`;
+  console.error(err);
+});
+</script>
+</body>
+</html>

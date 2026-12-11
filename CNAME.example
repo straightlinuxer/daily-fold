@@ -1,0 +1,5 @@
+# DO NOT rename this to CNAME until your free domain is claimed AND its DNS
+# CNAME record points at the host (see docs/DOMAIN.md). An unverified CNAME
+# file makes GitHub Pages show a configuration error. When ready, replace
+# this file with a one-line CNAME containing only your domain, e.g.:
+# dailyfold.sryze.cc

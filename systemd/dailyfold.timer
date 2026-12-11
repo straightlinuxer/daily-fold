@@ -1,0 +1,11 @@
+[Unit]
+Description=Run The Daily Fold newsroom four times a day
+
+[Timer]
+# 07:00, 11:00, 15:00, 19:00 local time — adjust to taste.
+OnCalendar=*-*-* 07,11,15,19:00:00
+Persistent=true
+Unit=dailyfold.service
+
+[Install]
+WantedBy=timers.target

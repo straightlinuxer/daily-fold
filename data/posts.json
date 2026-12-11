@@ -1,0 +1,80 @@
+[
+  {
+    "slug": "ukraine-bus-strikes-ceasefire-windows",
+    "title": "Russian strikes kill 29 across Ukraine as Christmas ceasefire windows are floated",
+    "dek": "Buses in Zaporizhzhia, a car bomb in Kyiv, and three possible holiday ceasefire windows on the table — inside a grim Friday and what it signals.",
+    "category": "World",
+    "author": "Fold Newsroom",
+    "publishedAt": "2026-12-11T20:30:00Z",
+    "updatedAt": "2026-12-11T21:15:00Z",
+    "developing": true,
+    "lead": true,
+    "readMinutes": 4,
+    "tags": ["ukraine", "russia", "zaporizhzhia", "zelensky", "ceasefire", "kyiv"],
+    "file": "posts/ukraine-bus-strikes-ceasefire-windows.md",
+    "sources": [
+      {"label": "Zelensky condemns 'insane' Russian strike on bus as attacks kill 29 in Ukraine", "publisher": "BBC News, 11 Dec 2026", "url": "https://www.bbc.co.uk/news/articles/cm782y0v445do"},
+      {"label": "Russian strike on Ukraine bus kills 20 as senior general dies in Kyiv car bombing", "publisher": "The Guardian, 11 Dec 2026", "url": "https://www.theguardian.com/world/2026/dec/11/suspected-car-bomb-kyiv-russia-airstrikes-ukraine"}
+    ]
+  },
+  {
+    "slug": "voyager-1-reboot",
+    "title": "NASA turned Voyager 1 off and on again — from more than a light-day away",
+    "dek": "Silent since 14 November but for its carrier tone, the 1977 probe is talking again after a reset guided by documentation from 1981.",
+    "category": "Science",
+    "author": "Fold Newsroom",
+    "publishedAt": "2026-12-11T19:00:00Z",
+    "readMinutes": 3,
+    "tags": ["nasa", "voyager 1", "space", "jpl", "interstellar"],
+    "file": "posts/voyager-1-reboot.md",
+    "sources": [
+      {"label": "NASA's Voyager 1 Sending Data to Earth Again", "publisher": "NASA Voyager Blog, 10 Dec 2026", "url": "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/"},
+      {"label": "Voyager 1 stopped communicating, so NASA tried turning it off and on again", "publisher": "Ars Technica, 11 Dec 2026", "url": "https://arstechnica.com/space/2026/12/voyager-1-stopped-communicating-so-nasa-tried-turning-it-off-and-on-again/"}
+    ]
+  },
+  {
+    "slug": "anthropic-founder-kids-ai-shares",
+    "title": "An Anthropic founder wants every US kid born since 2022 to own a piece of the AI boom",
+    "dek": "Tom Brown's ~$2.4B stock gift to nearly 20 million children turns the AI wealth-gap debate into a concrete experiment in shared ownership.",
+    "category": "AI",
+    "author": "Fold Newsroom",
+    "publishedAt": "2026-12-11T18:35:00Z",
+    "readMinutes": 4,
+    "tags": ["anthropic", "tom brown", "ai", "trump accounts", "inequality", "ubi", "stock"],
+    "file": "posts/anthropic-founder-kids-ai-shares.md",
+    "sources": [
+      {"label": "Anthropic co-founder Tom Brown is giving kids a piece of the AI boom", "publisher": "TechCrunch, 11 Dec 2026", "url": "https://techcrunch.com/2026/12/11/anthropic-co-founder-tom-brown-is-giving-kids-a-piece-of-the-ai-boom/"},
+      {"label": "World Inequality Report 2026", "publisher": "WID.world", "url": "https://wir2026.wid.world/"}
+    ]
+  },
+  {
+    "slug": "delivery-drones-noise-complaints",
+    "title": "Delivery drones got loud — and the noise complaints followed",
+    "dek": "FAA drone-noise complaints hit 449 in three quarters of 2026 vs 165 all last year, as volunteer sensors map where Amazon, Wing and Zipline actually fly.",
+    "category": "Tech",
+    "author": "Fold Newsroom",
+    "publishedAt": "2026-12-11T18:25:00Z",
+    "readMinutes": 4,
+    "tags": ["drones", "amazon", "wing", "zipline", "faa", "droneaware", "noise"],
+    "file": "posts/delivery-drones-noise-complaints.md",
+    "sources": [
+      {"label": "Noise complaints soar as delivery drones reach more US cities, FAA data shows", "publisher": "Ars Technica, 11 Dec 2026", "url": "https://arstechnica.com/gadgets/2026/12/rise-of-us-delivery-drones-spurs-record-noise-complaints-diy-flight-trackers/"},
+      {"label": "Responding to the Nation's Aviation Noise Concerns — 2026 reports", "publisher": "US FAA", "url": "https://www.faa.gov/noise/inquiries/noise-complaint-inquiry-policy"}
+    ]
+  },
+  {
+    "slug": "australia-social-media-ban-one-year",
+    "title": "One year into Australia's under-16 social media ban, harm is down — but teens are still online",
+    "dek": "A criminology study links the ban year to less bullying and sexual messaging, even as regulators find most teens still on the platforms — and the UK prepares to copy the model.",
+    "category": "World",
+    "author": "Fold Newsroom",
+    "publishedAt": "2026-12-11T12:00:00Z",
+    "readMinutes": 4,
+    "tags": ["australia", "social media ban", "under 16", "esafety", "uk", "tech policy"],
+    "file": "posts/australia-social-media-ban-one-year.md",
+    "sources": [
+      {"label": "One year on, has Australia's social media ban for under-16s worked?", "publisher": "Al Jazeera, 9 Dec 2026", "url": "https://aljazeera.com/news/2026/12/9/one-year-on-has-australias-social-media-ban-for-under-16s-worked"},
+      {"label": "Social media ban linked to decline in online harm to children, study finds", "publisher": "ABC News (Australian Institute of Criminology study), 8 Dec 2026", "url": "https://abc.net.au/news/2026-12-08/social-media-ban-linked-to-lower-online-harms/107477334"}
+    ]
+  }
+]
